@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cptdbdaehqoywbovyste.supabase.co" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="2_dizayn_style.css?v=3" />
+  <link rel="stylesheet" href="2_dizayn_style.css?v=4" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body translate="no" class="notranslate">
@@ -71,13 +71,13 @@
             <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
           </svg>
         </button>
-        <button class="icon-btn" onclick="openCabaniCartModal('saved')" id="savedHeaderBtn" aria-label="Saved">
+        <button class="icon-btn" onclick="openSavedModal()" id="savedHeaderBtn" aria-label="Saved">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
           </svg>
           <span id="savedBadge" class="badge-count">0</span>
         </button>
-        <button class="icon-btn" id="cartHeaderBtn" onclick="openCabaniCartModal('cart')" aria-label="Cart">
+        <button class="icon-btn" id="cartHeaderBtn" onclick="openCabaniCartModal()" aria-label="Cart">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="9" cy="21" r="1"></circle>
             <circle cx="20" cy="21" r="1"></circle>
@@ -94,7 +94,7 @@
           <circle cx="11" cy="11" r="7"></circle>
           <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
         </svg>
-        <input type="text" id="searchInput" oninput="onSearchInput(this.value)" placeholder="Поиск обуви, аксессуаров, артикула или размера..." />
+        <input type="text" id="searchInput" oninput="onSearchInput(this.value)" data-i18n-placeholder="searchPlaceholder" placeholder="Поиск обуви, аксессуаров, артикула или размера..." />
         <button id="searchClearBtn" class="search-clear" onclick="clearSearch()" aria-label="Clear search">✕</button>
       </div>
     </div>
@@ -151,7 +151,7 @@
     </section>
   </main>
 
-  <!-- ================= FOOTER (SAMARKAND BRANCHES & CONTACTS) ================= -->
+  <!-- ================= FOOTER (GAGARINA 150 FIRST!) ================= -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-col">
@@ -160,8 +160,8 @@
       </div>
       <div class="footer-col">
         <h4 data-i18n="branchesTitle">Наши филиалы (Самарканд)</h4>
-        <a href="https://maps.google.com/?q=Samarkand+Abdurahmon+Jomiy+66" target="_blank" rel="noopener" class="footer-link">📍 Abdurahmon Jomiy 66 ↗</a>
         <a href="https://maps.google.com/?q=Samarkand+Gagarina+150" target="_blank" rel="noopener" class="footer-link">📍 Gagarina 150 ↗</a>
+        <a href="https://maps.google.com/?q=Samarkand+Abdurahmon+Jomiy+66" target="_blank" rel="noopener" class="footer-link">📍 Abdurahmon Jomiy 66 ↗</a>
       </div>
       <div class="footer-col">
         <h4 data-i18n="socialMedia">Мы в соцсетях</h4>
@@ -179,7 +179,7 @@
   <!-- ================= OVERLAY ================= -->
   <div id="overlay" class="overlay" onclick="closeAllOverlays()"></div>
 
-  <!-- ================= SLIDE-OUT SIDEBAR ================= -->
+  <!-- ================= SLIDE-OUT SIDEBAR (GAGARINA 150 FIRST!) ================= -->
   <aside id="sidebar" class="sidebar">
     <div class="sidebar-header">
       <div class="brand-logo" onclick="handleBrandTap(false)" style="justify-content:flex-start;">
@@ -255,12 +255,12 @@
 
       <div style="display:flex;flex-direction:column;gap:4px;">
         <div class="sidebar-section-title" data-i18n="branchesTitle">Наши филиалы (Самарканд)</div>
-        <a href="https://maps.google.com/?q=Samarkand+Abdurahmon+Jomiy+66" target="_blank" rel="noopener" class="sidebar-menu-item">
-          <span class="sidebar-item-left"><span>📍</span><span>Abdurahmon Jomiy 66</span></span>
-          <span>↗</span>
-        </a>
         <a href="https://maps.google.com/?q=Samarkand+Gagarina+150" target="_blank" rel="noopener" class="sidebar-menu-item">
           <span class="sidebar-item-left"><span>📍</span><span>Gagarina 150</span></span>
+          <span>↗</span>
+        </a>
+        <a href="https://maps.google.com/?q=Samarkand+Abdurahmon+Jomiy+66" target="_blank" rel="noopener" class="sidebar-menu-item">
+          <span class="sidebar-item-left"><span>📍</span><span>Abdurahmon Jomiy 66</span></span>
           <span>↗</span>
         </a>
       </div>
@@ -325,7 +325,6 @@
               <span id="detailLowStock" class="low-stock-chip" style="display:none;" data-i18n="lowStock">Осталось мало</span>
             </div>
 
-            <!-- Colors Block -->
             <div id="detailColorsBlock" style="display:none;">
               <div class="detail-section-label">
                 <span data-i18n="selectColor">Выберите цвет</span>
@@ -334,7 +333,6 @@
               <div id="detailColorsGrid" class="detail-colors-grid"></div>
             </div>
 
-            <!-- Sizes Block (Shoes & Sized Accessories) -->
             <div id="detailSizesBlock">
               <div class="detail-section-label">
                 <span><span id="detailSizeLabelText" data-i18n="selectSize">Выберите размер</span> <span id="selectedSizeHint" style="color:var(--accent-gold);font-weight:700;margin-left:4px;"></span></span>
@@ -345,7 +343,6 @@
               <div id="detailSelectedCombosMount"></div>
             </div>
 
-            <!-- Direct Quantity Block (Non-Sized Accessories: Bags, Briefcases, Wallets, etc.) -->
             <div id="detailAccessoryQtyBlock" class="acc-qty-block" style="display:none;">
               <div class="detail-section-label">
                 <span id="detailAccQtyLabel" data-i18n="selectQuantity">Выберите количество</span>
@@ -362,10 +359,8 @@
               <div id="detailAccDimensionsRow" class="acc-dimensions-pill" style="display:none;"></div>
             </div>
 
-            <!-- Collapsible Accordions (Dynamic per product type & toggles) -->
             <div id="cabaniAccordionsWrap" class="cabani-accordions"></div>
 
-            <!-- Specs (Shoe / Accessory Ready + Auto SVG) -->
             <div id="detailSpecsBlock" style="display:none;">
               <div class="detail-section-label"><span data-i18n="specsTitle">Характеристики</span></div>
               <div id="detailSpecsGrid" class="detail-specs-grid"></div>
@@ -376,7 +371,6 @@
               <p id="detailDesc" class="detail-desc"></p>
             </div>
 
-            <!-- Comments / Reviews -->
             <div id="detailCommentsSection" class="comments-section" style="display:none;">
               <div class="detail-section-label">
                 <span>💬 <span data-i18n="commentsTitle">Отзывы</span> (<span id="detailCommentsCount">0</span>)</span>
@@ -384,12 +378,12 @@
               <div id="detailCommentsForm" style="display:flex;flex-direction:column;gap:8px;">
                 <div id="cmtSavedAuthorBar" style="display:none;align-items:center;justify-content:space-between;padding:7px 12px;border-radius:10px;background:var(--bg-surface-alt);font-size:12.5px;">
                   <span>👤 <strong id="cmtSavedAuthorName"></strong></span>
-                  <button type="button" class="btn-mini" onclick="editSavedCommentAuthor()">✏️ Ismni o‘zgartirish</button>
+                  <button type="button" class="btn-mini" onclick="editSavedCommentAuthor()" data-i18n="changeNameBtn">✏️ Изменить имя</button>
                 </div>
-                <input type="text" id="cmtAuthorInput" class="form-input" placeholder="Ismingiz / Ваше имя *" />
-                <textarea id="cmtTextInput" class="form-textarea" style="min-height:64px;" placeholder="Mahsulot haqida fikringiz / Ваш отзыв..."></textarea>
+                <input type="text" id="cmtAuthorInput" class="form-input" data-i18n-placeholder="cmtAuthorPh" placeholder="Ваше имя *" />
+                <textarea id="cmtTextInput" class="form-textarea" style="min-height:64px;" data-i18n-placeholder="cmtTextPh" placeholder="Ваш отзыв о товаре..."></textarea>
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                  <label class="btn-mini" style="cursor:pointer;">📷 <span data-i18n="attachPhoto">Rasm / Фото</span>
+                  <label class="btn-mini" style="cursor:pointer;">📷 <span data-i18n="attachPhoto">Фото</span>
                     <input type="file" id="cmtImageInput" accept="image/*" style="display:none;" onchange="previewCommentImage(this.files[0])" />
                   </label>
                   <span id="cmtImgStatus" class="form-hint" style="flex:1;"></span>
@@ -412,20 +406,26 @@
         </div>
       </div>
 
+      <!-- Sleek 1-Row Mobile + Desktop CTA Bar -->
       <div class="order-cta-bar">
         <button type="button" id="detailAskModelBtn" class="btn-ask-model-icon" onclick="askProductInTelegram(state.activeDetailProduct, state.selectedColor, state.selectedSize)" aria-label="Ask about model">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
           </svg>
         </button>
-        <button type="button" id="addToCartCtaBtn" class="btn-add-cart" onclick="addSelectedCombosToCart()">
-          <span id="addToCartCtaText">🛒 В корзину</span>
+        <button type="button" id="addToCartCtaBtn" class="btn-add-cart" onclick="addSelectedCombosToCart()" aria-label="Add to cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span id="addToCartCtaText" class="cta-cart-lbl" data-i18n="addToCartShort">В корзину</span>
         </button>
-        <button id="orderTgBtn" class="btn-telegram-order" onclick="submitTelegramOrder()">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+        <button type="button" id="orderTgBtn" class="btn-telegram-order" onclick="submitTelegramOrder()">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
             <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
           </svg>
-          <span data-i18n="orderInTelegram">⚡ Заказать в 1 клик</span>
+          <span data-i18n="orderNowShort">⚡ Заказать в 1 клик</span>
         </button>
       </div>
     </div>
@@ -441,38 +441,23 @@
       <p class="form-hint" data-i18n="sizeChartHint">Измерьте длину стопы от пятки до кончика большого пальца в сантиметрах.</p>
       <div id="szCalcBox" class="sz-calc-box">
         <div class="form-group">
-          <label class="form-label" style="font-weight:700;">Длина стопы, см</label>
-          <input type="text" inputmode="decimal" id="szCalcCmInput" class="form-input" style="background:var(--bg-surface);font-size:16px;font-weight:600;" placeholder="Например: 27,5" oninput="onFootCmInput(this.value)" />
+          <label class="form-label" style="font-weight:700;" data-i18n="footLengthLabel">Длина стопы, см (калькулятор)</label>
+          <input type="text" inputmode="decimal" id="szCalcCmInput" class="form-input" style="background:var(--bg-surface);font-size:16px;font-weight:600;" data-i18n-placeholder="footLengthPh" placeholder="Например: 27,5" oninput="onFootCmInput(this.value)" />
         </div>
         <div id="szCalcResult" class="sz-calc-result"></div>
       </div>
       <table class="cabani-size-table">
         <thead>
           <tr>
-            <th>TR<small>(Турецкий размер)</small></th>
-            <th>UK<small>(Британский размер)</small></th>
-            <th>US<small>(Американский размер)</small></th>
+            <th>TR<small>(Турецкий)</small></th>
+            <th>UK<small>(Британский)</small></th>
+            <th>US<small>(Американский)</small></th>
             <th>CM<small>(Длина стопы)</small></th>
           </tr>
         </thead>
-        <tbody>
-          <tr><td>36</td><td>3,5</td><td>4</td><td>23 см</td></tr>
-          <tr><td>37</td><td>4</td><td>5</td><td>23,7 см</td></tr>
-          <tr><td>38</td><td>5</td><td>6</td><td>24,3 см</td></tr>
-          <tr><td>39</td><td>6</td><td>7</td><td>25 см</td></tr>
-          <tr><td>40</td><td>6,5</td><td>7,5</td><td>25,7 см</td></tr>
-          <tr><td>41</td><td>7</td><td>8</td><td>26,3 см</td></tr>
-          <tr><td>42</td><td>8</td><td>9</td><td>27 см</td></tr>
-          <tr><td>43</td><td>9</td><td>10</td><td>27,7 см</td></tr>
-          <tr><td>44</td><td>9,5</td><td>10,5</td><td>28,3 см</td></tr>
-          <tr><td>45</td><td>10,5</td><td>11,5</td><td>29 см</td></tr>
-          <tr><td>46</td><td>11</td><td>12</td><td>29,7 см</td></tr>
-          <tr><td>47</td><td>12</td><td>13</td><td>31,1 см</td></tr>
-          <tr><td>48</td><td>13</td><td>14</td><td>31,8 см</td></tr>
-          <tr><td>49</td><td>14</td><td>15</td><td>32,5 см</td></tr>
-        </tbody>
+        <tbody></tbody>
       </table>
-      <div class="cabani-size-motto">Правильно подобранный размер — залог вашего комфорта!</div>
+      <div class="cabani-size-motto" data-i18n="sizeChartMotto">Правильно подобранный размер — залог вашего комфорта!</div>
     </div>
     <div class="modal-footer">
       <button class="btn-primary" onclick="closeSizeChartModal()">OK</button>
@@ -494,8 +479,8 @@
       <div class="form-group">
         <label class="form-label" data-i18n="prefSizeRange">Ваш размер или диапазон (необязательно)</label>
         <div class="two-col">
-          <input type="number" id="prefSizeMin" class="form-input" min="34" max="47" placeholder="От (39)" />
-          <input type="number" id="prefSizeMax" class="form-input" min="34" max="47" placeholder="До (42)" />
+          <input type="number" id="prefSizeMin" class="form-input" min="34" max="47" data-i18n-placeholder="sizeFromPh" placeholder="От (39)" />
+          <input type="number" id="prefSizeMax" class="form-input" min="34" max="47" data-i18n-placeholder="sizeToPh" placeholder="До (42)" />
         </div>
       </div>
       <div class="form-group">
@@ -508,7 +493,7 @@
         </select>
       </div>
       <div id="prefColorGroup" class="form-group">
-        <label class="form-label" id="prefColorLbl">🎨 Предпочитаемый цвет (необязательно)</label>
+        <label class="form-label" id="prefColorLbl" data-i18n="prefColorLabel">🎨 Предпочитаемый цвет (необязательно)</label>
         <select id="prefColorSelect" class="form-select"></select>
       </div>
     </div>
@@ -541,8 +526,8 @@
       <div class="form-group">
         <label class="form-label" data-i18n="priceRange">Цена (сум)</label>
         <div class="two-col">
-          <input type="number" id="filterPriceMin" class="form-input" placeholder="От" />
-          <input type="number" id="filterPriceMax" class="form-input" placeholder="До" />
+          <input type="number" id="filterPriceMin" class="form-input" data-i18n-placeholder="priceFromPh" placeholder="От" />
+          <input type="number" id="filterPriceMax" class="form-input" data-i18n-placeholder="priceToPh" placeholder="До" />
         </div>
       </div>
       <label class="toggle-row">
@@ -556,22 +541,26 @@
     </div>
   </div>
 
-  <!-- ================= CART & SAVED ITEMS MODAL ================= -->
-  <div id="cabaniCartModal" class="modal-sheet wide" style="z-index:230;">
+  <!-- ================= INDEPENDENT SAVED ITEMS MODAL (NO CART!) ================= -->
+  <div id="cabaniSavedModal" class="modal-sheet wide" style="z-index:228;">
     <div class="modal-header">
-      <h3 id="uzumCartModalTitle">🛒 Корзина и Сохранённые</h3>
+      <h3 id="savedModalTitle" data-i18n="savedModalTitle">🔖 Сохранённые модели</h3>
       <div style="display:flex;align-items:center;gap:8px;">
-        <button type="button" id="uzumTopClearBtn" class="btn-mini danger" onclick="clearActiveCartOrSavedTop()">🗑 Очистить</button>
-        <button class="icon-btn" onclick="closeCabaniCartModal()" aria-label="Close">✕</button>
+        <button type="button" id="savedTopClearBtn" class="btn-mini danger" onclick="clearSavedItems()" data-i18n="clearBtnWithIcon">🗑 Очистить</button>
+        <button class="icon-btn" onclick="closeSavedModal()" aria-label="Close">✕</button>
       </div>
     </div>
-    <div class="uzum-cart-tabs">
-      <button type="button" id="uzumTabCartBtn" class="uzum-tab-btn active" onclick="switchCabaniCartTab('cart')">
-        <span id="uzumTabCartTxt">🛒 Корзина</span> (<span id="uzumTabCartCnt">0</span>)
-      </button>
-      <button type="button" id="uzumTabSavedBtn" class="uzum-tab-btn" onclick="switchCabaniCartTab('saved')">
-        <span id="uzumTabSavedTxt">🔖 Сохранённые</span> (<span id="uzumTabSavedCnt">0</span>)
-      </button>
+    <div id="cabaniSavedModalBody" class="modal-body" style="max-height:66vh;"></div>
+  </div>
+
+  <!-- ================= INDEPENDENT CART MODAL (NO SAVED!) ================= -->
+  <div id="cabaniCartModal" class="modal-sheet wide" style="z-index:230;">
+    <div class="modal-header">
+      <h3 id="uzumCartModalTitle" data-i18n="cartModalTitle">🛒 Корзина</h3>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" id="uzumTopClearBtn" class="btn-mini danger" onclick="clearCabaniCart()" data-i18n="clearBtnWithIcon">🗑 Очистить</button>
+        <button class="icon-btn" onclick="closeCabaniCartModal()" aria-label="Close">✕</button>
+      </div>
     </div>
     <div id="uzumCartModalBody" class="modal-body" style="max-height:60vh;"></div>
     <div id="uzumCartCheckoutBar" class="uzum-checkout-bar"></div>
@@ -580,22 +569,22 @@
   <!-- ================= CHECKOUT DETAILS MODAL ================= -->
   <div id="cabaniCheckoutModal" class="modal-sheet" style="z-index:255;">
     <div class="modal-header">
-      <h3 id="chkModalTitle">📋 Оформление заказа</h3>
+      <h3 id="chkModalTitle" data-i18n="chkModalTitle">📋 Оформление заказа</h3>
       <button class="icon-btn" onclick="closeCheckoutModal()" aria-label="Close">✕</button>
     </div>
     <div class="modal-body" id="chkModalBody"></div>
     <div class="modal-footer">
-      <button type="button" class="btn-outline" onclick="closeCheckoutModal()" id="chkCancelBtn">Отмена</button>
-      <button type="button" class="btn-telegram-order" style="flex:1.6;" id="chkSubmitBtn" onclick="finalizeCheckoutOrder()">✈️ Заказать</button>
+      <button type="button" class="btn-outline" onclick="closeCheckoutModal()" id="chkCancelBtn" data-i18n="cancel">Отмена</button>
+      <button type="button" class="btn-telegram-order" style="flex:1.6;" id="chkSubmitBtn" onclick="finalizeCheckoutOrder()" data-i18n="chkSubmitBtn">✈️ Подтвердить и отправить</button>
     </div>
   </div>
 
   <!-- ================= IN-APP CUSTOMER CHAT MODAL ================= -->
   <div id="cabaniCustomerChatModal" class="modal-sheet wide" style="z-index:260;">
     <div class="modal-header">
-      <h3 id="custChatTitle">💬 Чат с CABANI SHOES</h3>
+      <h3 id="custChatTitle" data-i18n="custChatTitle">💬 Чат с CABANI SHOES</h3>
       <div style="display:flex;align-items:center;gap:8px;">
-        <button type="button" id="custClearHistoryBtn" class="btn-mini danger" onclick="clearCustomerOwnChatHistory()">🗑 Очистить историю</button>
+        <button type="button" id="custClearHistoryBtn" class="btn-mini danger" onclick="clearCustomerOwnChatHistory()" data-i18n="clearHistoryBtn">🗑 Очистить историю</button>
         <button class="icon-btn" onclick="closeCustomerChatModal()" aria-label="Close">✕</button>
       </div>
     </div>
@@ -603,10 +592,10 @@
       <div id="custChatIntroGate" class="chat-gate-form" style="display:none;"></div>
       <div id="custChatBox" class="chat-messages-box"></div>
       <div class="chat-input-bar">
-        <label class="btn-mini" style="height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;border-radius:12px;" title="Rasm yoki skrinshot yuklash">
+        <label class="btn-mini" style="height:40px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;border-radius:12px;" aria-label="Upload photo">
           📷<input type="file" id="custChatPhotoInput" accept="image/*" style="display:none;" onchange="handleCustomerChatPhotoSelected(this.files[0])" />
         </label>
-        <input type="text" id="custChatInput" class="form-input" placeholder="Напишите сообщение..." onkeydown="if(event.key==='Enter') sendCustomerChatMessage()" />
+        <input type="text" id="custChatInput" class="form-input" data-i18n-placeholder="chatInputPh" placeholder="Напишите сообщение..." onkeydown="if(event.key==='Enter') sendCustomerChatMessage()" />
         <button type="button" class="btn-primary" style="padding:10px 16px;" onclick="sendCustomerChatMessage()" aria-label="Send">➤</button>
       </div>
     </div>
@@ -640,14 +629,14 @@
     <div class="modal-body">
       <div class="form-group">
         <label class="form-label" data-i18n="loginLabel">Логин</label>
-        <input type="text" id="adminLoginInput" class="form-input" placeholder="admin1 yoki email@gmail.com" autocomplete="username" />
+        <input type="text" id="adminLoginInput" class="form-input" data-i18n-placeholder="adminLoginPh" placeholder="admin1 или email@gmail.com" autocomplete="username" />
       </div>
       <div class="form-group">
         <label class="form-label" data-i18n="passwordLabel">Пароль</label>
         <input type="password" id="adminPassInput" class="form-input" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter') attemptAdminLogin()" />
       </div>
       <label class="toggle-row">
-        <span data-i18n="rememberAdmin">Сохранить логин и пароль на этом устройстве</span>
+        <span data-i18n="rememberAdmin">Сохранить логин на этом устройстве</span>
         <input type="checkbox" id="adminRememberMe" checked />
       </label>
     </div>
@@ -657,7 +646,7 @@
     </div>
   </div>
 
-  <!-- ================= FULL ADMIN PANEL ================= -->
+  <!-- ================= FULL ADMIN PANEL (100% 3-LANG READY) ================= -->
   <section id="adminPanel" class="admin-panel">
     <div class="admin-topbar">
       <div class="admin-title-wrap">
@@ -677,16 +666,16 @@
 
     <div class="admin-tabs">
       <button class="admin-tab-btn active" data-tab="products" onclick="switchAdminTab('products')">👟 <span data-i18n="admTabProducts">Товары</span></button>
-      <button class="admin-tab-btn" data-tab="warehouse" onclick="switchAdminTab('warehouse')">📦 <span data-i18n="admTabWarehouse">Ombor</span></button>
-      <button class="admin-tab-btn" data-tab="orders" onclick="switchAdminTab('orders')">🛍 <span data-i18n="admTabOrders">Заказы</span> <span id="ordersNewCountBadge" style="background:var(--danger);color:#fff;padding:1px 6px;border-radius:99px;font-size:11px;font-weight:700;display:none;margin-left:4px;">0</span></button>
-      <button class="admin-tab-btn" data-tab="chat" onclick="switchAdminTab('chat')">💬 <span id="admTabChatLabel">Чат</span> <span id="adminChatUnreadBadge" style="background:var(--danger);color:#fff;padding:1px 6px;border-radius:99px;font-size:11px;display:none;">0</span></button>
+      <button class="admin-tab-btn" data-tab="warehouse" onclick="switchAdminTab('warehouse')">📦 <span data-i18n="admTabWarehouse">Склад</span></button>
+      <button class="admin-tab-btn" data-tab="orders" onclick="switchAdminTab('orders')">🛍 <span data-i18n="admTabOrders">Заказы</span> <span id="ordersNewCountBadge" style="display:none;margin-left:4px;">0</span></button>
+      <button class="admin-tab-btn" data-tab="chat" onclick="switchAdminTab('chat')">💬 <span id="admTabChatLabel" data-i18n="admTabChat">Чат</span> <span id="adminChatUnreadBadge" style="display:none;">0</span></button>
       <button class="admin-tab-btn" data-tab="discounts" onclick="switchAdminTab('discounts')">🏷 <span data-i18n="admTabDiscounts">Цены и Скидки</span></button>
       <button class="admin-tab-btn" data-tab="categories" onclick="switchAdminTab('categories')">📂 <span data-i18n="admTabCategories">Категории</span></button>
       <button class="admin-tab-btn" data-tab="banners" onclick="switchAdminTab('banners')">📢 <span data-i18n="admTabBanners">Баннеры</span></button>
       <button class="admin-tab-btn" data-tab="comments" onclick="switchAdminTab('comments')">💬 <span data-i18n="admTabComments">Отзывы</span></button>
-      <button class="admin-tab-btn" id="admTabBtnAdmins" data-tab="admins" onclick="switchAdminTab('admins')" style="display:none;">👥 <span>Adminlar</span></button>
-      <button class="admin-tab-btn" id="admTabBtnControl" data-tab="control" onclick="switchAdminTab('control')" style="display:none;">🛡 <span>Nazorat</span> <span id="controlNotifBadge" style="background:var(--accent-gold);color:#fff;padding:1px 6px;border-radius:99px;font-size:11px;display:none;">0</span></button>
-      <button class="admin-tab-btn" id="admTabBtnPending" data-tab="pending" onclick="switchAdminTab('pending')" style="display:none;">⏳ <span>Tasdiqlash</span> <span id="pendingCountBadge" style="background:var(--danger);color:#fff;padding:1px 6px;border-radius:99px;font-size:11px;display:none;">0</span></button>
+      <button class="admin-tab-btn" id="admTabBtnAdmins" data-tab="admins" onclick="switchAdminTab('admins')" style="display:none;">👥 <span data-i18n="admTabAdmins">Админы</span></button>
+      <button class="admin-tab-btn" id="admTabBtnControl" data-tab="control" onclick="switchAdminTab('control')" style="display:none;">🛡 <span data-i18n="admTabControl">Контроль</span> <span id="controlNotifBadge" style="display:none;">0</span></button>
+      <button class="admin-tab-btn" id="admTabBtnPending" data-tab="pending" onclick="switchAdminTab('pending')" style="display:none;">⏳ <span data-i18n="admTabPending">Подтверждение</span> <span id="pendingCountBadge" style="display:none;">0</span></button>
       <button class="admin-tab-btn" data-tab="trash" onclick="switchAdminTab('trash')" style="display:none !important;">🗑 <span data-i18n="admTabTrash">Корзина (90 дн)</span></button>
       <button class="admin-tab-btn" data-tab="settings" onclick="switchAdminTab('settings')">⚙️ <span data-i18n="admTabSettings">Настройки</span></button>
     </div>
@@ -702,7 +691,7 @@
             <h3 data-i18n="admProductList">Каталог товаров</h3>
             <button class="btn-primary" onclick="openProductFormModal()">+ <span data-i18n="admAddProduct">Добавить товар</span></button>
           </div>
-          <input type="text" id="admProdSearch" class="form-input" oninput="renderAdminProducts()" placeholder="Поиск по названию или артикулу..." />
+          <input type="text" id="admProdSearch" class="form-input" oninput="renderAdminProducts()" data-i18n-placeholder="admProdSearchPh" placeholder="Поиск по названию или артикулу..." />
           <div id="adminProductsList" class="admin-list"></div>
         </div>
       </div>
@@ -737,18 +726,18 @@
 
         <div class="admin-card">
           <div class="admin-card-head">
-            <h3 data-i18n="admPriceHistory">История изменений цен (Лог)</h3>
+            <h3 data-i18n="admPriceHistory">История изменений цен</h3>
             <button class="btn-mini" onclick="loadAdminHistory()">↻</button>
           </div>
           <div class="history-table-wrap">
             <table class="history-table">
               <thead>
                 <tr>
-                  <th data-i18n="admColDate">Дата</th>
+                  <th data-i18n="admColDate">Дата и время</th>
                   <th data-i18n="admColProduct">Товар</th>
                   <th data-i18n="admColPrice">Цена</th>
                   <th data-i18n="admColDiscount">Скидка</th>
-                  <th>Admin</th>
+                  <th data-i18n="admColAdmin">Админ</th>
                   <th data-i18n="admColNote">Примечание</th>
                 </tr>
               </thead>
@@ -763,7 +752,7 @@
         <div class="admin-card">
           <div class="admin-card-head">
             <h3 id="catFormHeading" data-i18n="admAddCategory">Добавить / Изменить категорию</h3>
-            <button type="button" class="btn-mini gold" onclick="autoTranslateCategory()">🌐 Avto-tarjima</button>
+            <button type="button" class="btn-mini gold" onclick="autoTranslateCategory()" data-i18n="admAutoTranslate">🌐 Авто-перевод</button>
           </div>
           <input type="hidden" id="editCatId" />
           <div class="three-col stack-sm">
@@ -801,18 +790,17 @@
         <div class="admin-card">
           <div class="admin-card-head">
             <h3 data-i18n="admAddBanner">Добавить / Изменить объявление</h3>
-            <button type="button" class="btn-mini gold" onclick="autoTranslateBanner()">🌐 Avto-tarjima</button>
+            <button type="button" class="btn-mini gold" onclick="autoTranslateBanner()" data-i18n="admAutoTranslate">🌐 Авто-перевод</button>
           </div>
           <p class="form-hint" data-i18n="admBannerHint">С фото баннер показывается большим слайдером над категориями; без фото — текстовой полосой вверху.</p>
           <input type="hidden" id="editBannerId" />
           <input type="hidden" id="banImageUrl" />
 
-          <!-- Banner Image Uploader (Top) -->
           <div class="form-group">
-            <label class="form-label" data-i18n="admBannerImage">📷 Фото баннера (WebP, необязательно)</label>
+            <label class="form-label" data-i18n="admBannerImage">📷 Фото / GIF / Видео баннера (необязательно)</label>
             <div class="upload-dropzone" onclick="document.getElementById('banImageInput').click()">
-              <div id="banUploadStatus" style="font-size:13px;font-weight:600;">📷 Rasm yuklash / Загрузить фото баннера</div>
-              <div class="form-hint">Avto-WebP (~500 KB). O‘chirilganda Supabase xotirasidan ham o‘chadi.</div>
+              <div id="banUploadStatus" style="font-size:13px;font-weight:600;" data-i18n="admBanUploadStatus">📷 Загрузить GIF, Видео или Фото (оригинал без сжатия)</div>
+              <div class="form-hint" data-i18n="admBanUploadHint">GIF и фото загружаются в оригинальном качестве. Текст писать необязательно.</div>
               <input type="file" id="banImageInput" accept="image/*,image/gif,video/mp4,video/webm,.gif,.mp4,.webm" style="display:none;" onchange="handleBannerImageSelected(this.files[0])" />
             </div>
             <div id="banImgPreviewWrap" class="ban-img-prev">
@@ -821,34 +809,33 @@
             </div>
           </div>
 
-          <!-- Live Preview Box (Shows image/GIF + selected effect before saving) -->
           <div id="banLivePreviewBox" class="ban-live-preview-box"></div>
 
           <div class="three-col stack-sm">
             <div class="form-group">
-              <label class="form-label">📐 Banner o‘lchami</label>
+              <label class="form-label" data-i18n="admBanSizeLbl">📐 Размер баннера</label>
               <select id="banModeSelect" class="form-select" onchange="updateBannerLivePreview()">
-                <option value="compact">📱 Ixcham slayd-karta</option>
-                <option value="fullscreen">🖥 To‘liq ekranli keng (16:9)</option>
+                <option value="compact" data-i18n="admBanModeCompact">📱 Компактный слайд</option>
+                <option value="fullscreen" data-i18n="admBanModeFull">🖥 Широкий (16:9)</option>
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label">✨ Jonli effekt (10 ta)</label>
+              <label class="form-label" data-i18n="admBanEffectLbl">✨ Живой эффект (10)</label>
               <select id="banEffectSelect" class="form-select" onchange="updateBannerLivePreview()">
-                <option value="none">1. Effektsiz (Oddiy)</option>
-                <option value="snow">2. Qor yog‘ishi ❄️</option>
-                <option value="gold_ray">3. Oltin nur o‘tishi ✨</option>
-                <option value="sparkles">4. Uchqunlar 🌟</option>
-                <option value="ken_burns">5. Mayin yaqinlashish 🔍</option>
-                <option value="rain">6. Yomg‘ir tomchilari 💧</option>
-                <option value="leaves">7. Barglar / gulbarglar 🍂</option>
-                <option value="gold_border">8. Yaltiroq oltin chegara 👑</option>
-                <option value="glow">9. Nur jilosi 🌫</option>
-                <option value="pulse">10. Mayin pulsatsiya 💫</option>
+                <option value="none" data-i18n="admBanEff_none">1. Без эффекта (Обычный)</option>
+                <option value="snow" data-i18n="admBanEff_snow">2. Снегопад ❄️</option>
+                <option value="gold_ray" data-i18n="admBanEff_gold_ray">3. Золотой луч ✨</option>
+                <option value="sparkles" data-i18n="admBanEff_sparkles">4. Искры 🌟</option>
+                <option value="ken_burns" data-i18n="admBanEff_ken_burns">5. Плавное приближение 🔍</option>
+                <option value="rain" data-i18n="admBanEff_rain">6. Капли дождя 💧</option>
+                <option value="leaves" data-i18n="admBanEff_leaves">7. Листья / лепестки 🍂</option>
+                <option value="gold_border" data-i18n="admBanEff_gold_border">8. Золотая рамка 👑</option>
+                <option value="glow" data-i18n="admBanEff_glow">9. Свечение 🌫</option>
+                <option value="pulse" data-i18n="admBanEff_pulse">10. Мягкая пульсация 💫</option>
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label" data-i18n="admBannerTemplate">Dizayn shabloni</label>
+              <label class="form-label" data-i18n="admBannerTemplate">Шаблон дизайна</label>
               <select id="banTemplateStyle" class="form-select" onchange="updateBannerLivePreview()">
                 <option value="hero_overlay">✨ Hero Overlay</option>
                 <option value="gold_frame">👑 Gold Frame</option>
@@ -902,7 +889,7 @@
         <div class="admin-card">
           <div class="admin-card-head"><h3 data-i18n="admTabBanners">Список объявлений</h3></div>
           <label class="toggle-row">
-            <span>🔄 Avtomatik aylansin (har 3 soniyada)</span>
+            <span data-i18n="admBanAutoplay">🔄 Автопрокрутка (каждые 3 сек)</span>
             <input type="checkbox" id="admBannerAutoplayToggle" onchange="toggleBannerAutoplay(this.checked)" />
           </label>
           <div id="adminBannersList" class="admin-list"></div>
@@ -915,7 +902,7 @@
           <div class="admin-card-head">
             <h3 data-i18n="admTabOrders">Заказы клиентов</h3>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <button type="button" id="btnExportOrdersCsv" class="btn-csv-export" onclick="exportOrdersCsv()">📥 Excel (CSV) yuklab olish</button>
+              <button type="button" id="btnExportOrdersCsv" class="btn-csv-export" onclick="exportOrdersCsv()" data-i18n="admExportCsv">📥 Скачать Excel (CSV)</button>
               <button class="btn-mini" onclick="window.loadAdminOrders()">↻</button>
             </div>
           </div>
@@ -927,9 +914,9 @@
       <div id="adm-tab-chat" class="admin-tab-pane">
         <div class="admin-card">
           <div class="admin-card-head">
-            <h3 id="admChatHeading">💬 Чат с клиентами</h3>
+            <h3 id="admChatHeading" data-i18n="admChatHeading">💬 Чат с клиентами</h3>
             <div style="display:flex;align-items:center;gap:8px;">
-              <button type="button" id="admClearAllChatsBtn" class="btn-mini danger" onclick="clearAllChatsForAdmin()">🧹 Очистить все</button>
+              <button type="button" id="admClearAllChatsBtn" class="btn-mini danger" onclick="clearAllChatsForAdmin()" data-i18n="admClearAllChats">🧹 Очистить все</button>
               <button type="button" class="btn-mini" onclick="loadAdminChatThreads()">↻</button>
             </div>
           </div>
@@ -939,8 +926,8 @@
               <div id="admChatActiveHeader" style="font-size:13px;font-weight:700;color:var(--accent-gold);">—</div>
               <div id="admChatMessagesBox" class="chat-messages-box"></div>
               <div class="chat-input-bar">
-                <button type="button" id="admSendOfferBtn" class="btn-adm-send-offer" onclick="sendAdminPurchaseOffer()">🛍 Предложить купить</button>
-                <input type="text" id="admChatReplyInput" class="form-input" placeholder="Ответить клиенту..." onkeydown="if(event.key==='Enter') sendAdminChatReply()" />
+                <button type="button" id="admSendOfferBtn" class="btn-adm-send-offer" onclick="sendAdminPurchaseOffer()" data-i18n="admSendOfferBtn">🛍 Предложить купить</button>
+                <input type="text" id="admChatReplyInput" class="form-input" data-i18n-placeholder="admChatReplyPh" placeholder="Ответить клиенту..." onkeydown="if(event.key==='Enter') sendAdminChatReply()" />
                 <button type="button" class="btn-primary" style="padding:10px 16px;" onclick="sendAdminChatReply()" aria-label="Send reply">➤</button>
               </div>
             </div>
@@ -948,7 +935,7 @@
         </div>
       </div>
 
-      <!-- TAB 5.5: COMMENTS MODERATION & 3-LEVEL CONTROLS -->
+      <!-- TAB 5.5: COMMENTS MODERATION -->
       <div id="adm-tab-comments" class="admin-tab-pane">
         <div class="admin-card">
           <div class="admin-card-head">
@@ -959,10 +946,10 @@
             <input type="checkbox" id="admGlobalCommentsToggle" onchange="toggleGlobalComments(this.checked)" />
           </label>
           <div class="form-group" style="margin-top:4px;">
-            <label class="form-label" data-i18n="admCatCommentsLabel">Отзывы по категориям (1 клик):</label>
+            <label class="form-label" data-i18n="admCatCommentsLabel">Отзывы по категориям:</label>
             <div id="admCatCommentsList" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
           </div>
-          <p class="form-hint" data-i18n="admProdCommentNote">Для отдельного товара отзывы можно включить/отключить внизу формы редактирования товара.</p>
+          <p class="form-hint" data-i18n="admProdCommentNote">Для отдельного товара переключатель находится внизу формы редактирования товара.</p>
         </div>
 
         <div class="admin-card">
@@ -970,120 +957,115 @@
             <h3 data-i18n="admAllComments">Все отзывы клиентов</h3>
             <button class="btn-mini" onclick="loadAdminComments()">↻</button>
           </div>
-          <input type="text" id="admCmtSearch" class="form-input" oninput="renderAdminComments()" placeholder="Поиск по автору, товару или тексту..." />
+          <input type="text" id="admCmtSearch" class="form-input" oninput="renderAdminComments()" data-i18n-placeholder="admCmtSearchPh" placeholder="Поиск по автору, товару или тексту..." />
           <div id="adminCommentsList" class="admin-list"></div>
         </div>
       </div>
 
-      <!-- TAB 6: TRASH (90 DAYS COMPACT TEXT ARCHIVE, MEDIA DELETED FROM STORAGE) -->
+      <!-- TAB 6: TRASH (Hidden legacy archive) -->
       <div id="adm-tab-trash" class="admin-tab-pane">
         <div class="admin-card">
           <div class="admin-card-head">
-            <h3 data-i18n="admTabTrash">Корзина (текст хранится 90 дней)</h3>
-            <button class="btn-mini danger" onclick="purgeExpiredTrash(true)">🧹 Очистить всё</button>
+            <h3 data-i18n="admTabTrash">Корзина (90 дн)</h3>
+            <button class="btn-mini danger" onclick="purgeExpiredTrash(true)" data-i18n="ctrlClearAll">🗑 Очистить всё</button>
           </div>
-          <p class="form-hint" data-i18n="admTrashHint">При удалении товара его фото и видео сразу удаляются из хранилища Supabase (экономия места), а компактная текстовая запись хранится здесь 90 дней, затем удаляется автоматически.</p>
+          <p class="form-hint" data-i18n="admTrashHint">Фото и видео удаляются из Supabase сразу, а текстовая запись хранится 90 дней.</p>
           <div id="adminTrashList" class="admin-list"></div>
         </div>
       </div>
 
-      <!-- TAB: OWNER CONTROL CENTER (NAZORAT, AUDIT LOGS & 1-CLICK UNDO) -->
+      <!-- TAB: OWNER CONTROL CENTER ("NAZORAT") -->
       <div id="adm-tab-control" class="admin-tab-pane">
         <div class="admin-card">
           <div class="admin-card-head">
-            <h3>👑 Bosh Admin Nazorat Markazi — Adminlar Faoliyati</h3>
-            <button type="button" class="btn-mini" onclick="loadControlCenter()">↻ Yangilash</button>
+            <h3 data-i18n="ctrlTitle">👑 Центр контроля Главного Админа — Активность админов</h3>
+            <button type="button" class="btn-mini" onclick="loadControlCenter()" data-i18n="admRefresh">↻ Обновить</button>
           </div>
-          <p class="form-hint">Har bir adminning onlayn/oflayn tushumi, sof foydasi, qo‘shgan tovarlari va ombor kirim-chiqimlari.</p>
+          <p class="form-hint" data-i18n="ctrlHint">Онлайн/офлайн выручка, чистая прибыль, добавленные товары и складские операции каждого админа.</p>
           <div id="ctrlAdminScorecards" class="admin-list"></div>
         </div>
 
         <div class="admin-card">
           <div class="admin-card-head">
-            <h3>🔔 Barcha Harakatlar va Bildirishnomalar Tarixi</h3>
+            <h3 data-i18n="ctrlHistoryTitle">🔔 История всех действий и уведомлений</h3>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <select id="ctrlFilterAdmin" class="form-select" style="width:auto;padding:5px 10px;font-size:12px;" onchange="renderControlAuditLogs()">
-                <option value="">Barcha adminlar</option>
+                <option value="" data-i18n="ctrlAllAdmins">Все админы</option>
               </select>
               <select id="ctrlFilterType" class="form-select" style="width:auto;padding:5px 10px;font-size:12px;" onchange="renderControlAuditLogs()">
-                <option value="">Barcha harakatlar</option>
-                <option value="product">👟 Mahsulotlar</option>
-                <option value="stock">📦 Ombor / Sotuv</option>
-                <option value="other">⚙️ Kategoriya / Banner / Izoh</option>
+                <option value="" data-i18n="ctrlAllActions">Все действия</option>
+                <option value="product" data-i18n="ctrlTypeProduct">👟 Товары</option>
+                <option value="stock" data-i18n="ctrlTypeStock">📦 Склад / Продажи</option>
+                <option value="other" data-i18n="ctrlTypeOther">⚙️ Категории / Баннеры / Отзывы</option>
               </select>
-              <button type="button" id="ctrlClearFilteredBtn" class="btn-mini" onclick="clearControlAuditLogs(true)">🧹 Filtr bo‘yicha tozalash</button>
-              <button type="button" id="ctrlClearAllBtn" class="btn-mini danger" onclick="clearControlAuditLogs(false)">🗑 Umumiy tozalash</button>
+              <button type="button" id="ctrlClearFilteredBtn" class="btn-mini" onclick="clearControlAuditLogs(true)" data-i18n="ctrlClearFiltered">🧹 Очистить по фильтру</button>
+              <button type="button" id="ctrlClearAllBtn" class="btn-mini danger" onclick="clearControlAuditLogs(false)" data-i18n="ctrlClearAll">🗑 Очистить всё</button>
             </div>
           </div>
-          <p class="form-hint">Admin biror xato qilsa, yonidagi <strong>«↩️ Asl holiga qaytarish»</strong> tugmasi bilan 1 harakatda bekor qilishingiz mumkin.</p>
+          <p class="form-hint" data-i18n="ctrlUndoHint">Если админ допустил ошибку, нажмите «↩️ Вернуть как было» рядом с действием, чтобы отменить его в 1 клик.</p>
           <div id="ctrlAuditLogsList" class="admin-list"></div>
         </div>
       </div>
 
-      <!-- TAB 6.5: PENDING APPROVALS (OWNER ONLY) -->
+      <!-- TAB: PENDING APPROVALS (OWNER ONLY) -->
       <div id="adm-tab-pending" class="admin-tab-pane">
         <div class="admin-card">
           <div class="admin-card-head">
-            <h3>⏳ Tasdiqlash navbati (Yordamchi adminlar o‘zgarishlari)</h3>
-            <button class="btn-mini" onclick="loadPendingChanges()">↻ Yangilash</button>
+            <h3 data-i18n="pendingTitle">⏳ Очередь подтверждения (Изменения помощников)</h3>
+            <button class="btn-mini" onclick="loadPendingChanges()" data-i18n="admRefresh">↻ Обновить</button>
           </div>
-          <p class="form-hint">Yordamchi adminlar (manager) kiritgan yangi mahsulot yoki o‘zgarishlar siz tasdiqlaganingizdan so‘ng saytga chiqadi.</p>
+          <p class="form-hint" data-i18n="pendingHint">Изменения помощников (manager) появятся на сайте после вашего подтверждения.</p>
           <div id="adminPendingList" class="admin-list"></div>
         </div>
       </div>
 
-      <!-- TAB: WAREHOUSE (OMBOR & ANALYTICS) -->
+      <!-- TAB: WAREHOUSE -->
       <div id="adm-tab-warehouse" class="admin-tab-pane">
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn-primary" onclick="openProductFormModal()">+ <span data-i18n="admAddProduct">Добавить товар</span></button>
-          <button type="button" class="btn-outline" style="border-color:var(--danger);color:var(--danger);" onclick="openQuickWarehouseModal('offline_sale')">🏪 Oflayn sotuv (Real narx)</button>
-          <button type="button" class="btn-outline" style="border-color:var(--accent-gold);" onclick="openQuickWarehouseModal('restock')">📥 Tezkor kirim (+)</button>
-          <button type="button" id="btnExportWarehouseCsv" class="btn-csv-export" onclick="exportWarehouseCsv()">📥 Excel (CSV) yuklab olish</button>
+          <button type="button" class="btn-outline" style="border-color:var(--danger);color:var(--danger);" onclick="openQuickWarehouseModal('offline_sale')" data-i18n="whOfflineSaleBtn">🏪 Офлайн продажа (Реальная цена)</button>
+          <button type="button" class="btn-outline" style="border-color:var(--accent-gold);" onclick="openQuickWarehouseModal('restock')" data-i18n="whQuickRestockBtn">📥 Быстрый приход (+)</button>
+          <button type="button" id="btnExportWarehouseCsv" class="btn-csv-export" onclick="exportWarehouseCsv()" data-i18n="admExportCsv">📥 Скачать Excel (CSV)</button>
         </div>
 
         <div id="whPeriodAndRulesWrap" style="display:flex;flex-direction:column;gap:10px;"></div>
         <div class="admin-stats-grid" id="warehouseStatsGrid"></div>
 
-        <!-- Adminlar bo'yicha sotuv va tasdiqlash hisoboti (Owner uchun) -->
         <div class="admin-card" id="whAdminPerfCard" style="display:none;">
           <div class="admin-card-head">
-            <h3>👤 Adminlar sotuv hisoboti (Kim nima sotdi / tasdiqladi)</h3>
+            <h3 data-i18n="whAdminPerfTitle">👤 Отчёт продаж по админам</h3>
             <button type="button" class="btn-mini" onclick="refreshWarehouseData()">↻</button>
           </div>
           <div id="whAdminPerfList" class="admin-list"></div>
         </div>
 
         <div class="wh-insights-grid">
-          <!-- 1. ALL OUT OF STOCK ITEMS -->
           <div class="admin-card">
             <div class="admin-card-head">
-              <h3>🔴 Tugaganlar (<span id="whOutCount">0</span>)</h3>
-              <span class="form-hint">Barchasi ko‘rinadi</span>
+              <h3>🔴 <span data-i18n="whOutTitle">Закончились</span> (<span id="whOutCount">0</span>)</h3>
+              <span class="form-hint" data-i18n="whOutHint">Показаны все</span>
             </div>
             <div id="whOutOfStockList" class="admin-list" style="max-height:280px;overflow-y:auto;"></div>
           </div>
 
-          <!-- 2. TOP 5 LOW STOCK ITEMS -->
           <div class="admin-card">
             <div class="admin-card-head">
-              <h3>⚠️ Kam qolganlar (Top 5)</h3>
-              <span class="form-hint">Yangilash tavsiya etiladi</span>
+              <h3 data-i18n="whLowTitle">⚠️ Осталось мало (Топ 5)</h3>
+              <span class="form-hint" data-i18n="whLowHint">Рекомендуется пополнить</span>
             </div>
             <div id="whLowStockList" class="admin-list"></div>
           </div>
 
-          <!-- 3. TOP 5 FASTEST SELLING -->
           <div class="admin-card">
             <div class="admin-card-head">
-              <h3>🔥 Tez ketadigan (Top 5)</h3>
+              <h3 data-i18n="whFastTitle">🔥 Быстро продаются (Топ 5)</h3>
             </div>
             <div id="whFastMovingList" class="admin-list"></div>
           </div>
 
-          <!-- 4. TOP 5 SLOWEST MOVING -->
           <div class="admin-card">
             <div class="admin-card-head">
-              <h3>🐢 Sekin ketadigan (5 ta)</h3>
+              <h3 data-i18n="whSlowTitle">🐢 Медленно продаются (Топ 5)</h3>
             </div>
             <div id="whSlowMovingList" class="admin-list"></div>
           </div>
@@ -1091,27 +1073,27 @@
 
         <div class="admin-card">
           <div class="admin-card-head">
-            <h3>📦 Mahsulotlar ombori (Rang va Razmer kesimida)</h3>
-            <button class="btn-mini" onclick="refreshWarehouseData()">↻ Yangilash</button>
+            <h3 data-i18n="whProductsTitle">📦 Склад товаров (По цветам и размерам)</h3>
+            <button class="btn-mini" onclick="refreshWarehouseData()" data-i18n="admRefresh">↻ Обновить</button>
           </div>
-          <input type="text" id="whSearchInput" class="form-input" oninput="window.renderWarehouseProducts()" placeholder="Mahsulot nomi yoki artikul bo‘yicha qidirish..." />
+          <input type="text" id="whSearchInput" class="form-input" oninput="window.renderWarehouseProducts()" data-i18n-placeholder="whSearchPh" placeholder="Поиск по названию товара или артикулу..." />
           <div id="warehouseProductsList" class="admin-list"></div>
         </div>
 
         <div class="admin-card" id="whMovementsCard">
           <div class="admin-card-head">
-            <h3>📊 Kirim-Chiqim va Sotuvlar Tarixi</h3>
+            <h3 data-i18n="whMovementsTitle">📊 История приходов, расходов и продаж</h3>
             <button class="btn-mini" onclick="loadStockMovements()">↻</button>
           </div>
           <div class="history-table-wrap">
             <table class="history-table">
               <thead>
                 <tr>
-                  <th>Vaqt</th>
-                  <th>Mahsulot / Rang / Razmer</th>
-                  <th>Harakat</th>
-                  <th>Narx / Foyda</th>
-                  <th>Admin</th>
+                  <th data-i18n="whColTime">Дата и время</th>
+                  <th data-i18n="whColItem">Товар / Цвет / Размер</th>
+                  <th data-i18n="whColAction">Операция</th>
+                  <th data-i18n="whColPriceProfit">Цена / Прибыль</th>
+                  <th data-i18n="admColAdmin">Админ</th>
                 </tr>
               </thead>
               <tbody id="whMovementsBody"></tbody>
@@ -1124,65 +1106,65 @@
       <div id="adm-tab-admins" class="admin-tab-pane">
         <div class="admin-card">
           <div class="admin-card-head">
-            <h3>👥 Adminlarni boshqarish</h3>
-            <span id="adminsTotalBadge" class="admin-badge">Jami: 0</span>
+            <h3 data-i18n="adminsTitle">👥 Управление администраторами</h3>
+            <span id="adminsTotalBadge" class="admin-badge">0</span>
           </div>
-          <p class="form-hint">Bosh admin sifatida yordamchi adminlarni qo‘shishingiz, login/parol yaratishingiz, tahrirlashingiz yoki o‘chirishingiz mumkin. Barcha ma’lumotlar SQL bazaga yoziladi.</p>
+          <p class="form-hint" data-i18n="adminsHint">Как Главный админ вы можете добавлять помощников, создавать логин/пароль, редактировать или удалять их.</p>
           <div class="two-col stack-sm">
             <div class="form-group">
-              <label class="form-label">Ism / F.I.Sh *</label>
-              <input type="text" id="admFormFullName" class="form-input" placeholder="Masalan: Sardor (Sotuvchi)" />
+              <label class="form-label" data-i18n="adminsFullNameLbl">Имя / Ф.И.О *</label>
+              <input type="text" id="admFormFullName" class="form-input" data-i18n-placeholder="adminsFullNamePh" placeholder="Например: Сардор (Менеджер)" />
             </div>
             <div class="form-group">
-              <label class="form-label">Lavozimi (Rol)</label>
+              <label class="form-label" data-i18n="adminsRoleLbl">Роль (Должность)</label>
               <select id="admFormRole" class="form-select">
-                <option value="manager">🛡 Yordamchi admin (Manager)</option>
-                <option value="owner">👑 Bosh admin (Owner)</option>
+                <option value="manager" data-i18n="adminsRoleManager">🛡 Помощник админа (Manager)</option>
+                <option value="owner" data-i18n="adminsRoleOwner">👑 Главный админ (Owner)</option>
               </select>
             </div>
           </div>
           <div class="two-col stack-sm">
             <div class="form-group">
-              <label class="form-label">Login yoki haqiqiy Email *</label>
-              <input type="text" id="admFormLogin" class="form-input" placeholder="admin2 yoki email@gmail.com" />
+              <label class="form-label" data-i18n="adminsLoginLbl">Логин или Email *</label>
+              <input type="text" id="admFormLogin" class="form-input" data-i18n-placeholder="adminsLoginPh" placeholder="admin2 или email@gmail.com" />
             </div>
             <div class="form-group">
-              <label class="form-label">Parol *</label>
-              <input type="text" id="admFormPassword" class="form-input" placeholder="Kamida 6 ta belgi (tahrirda bo‘sh qoldirish mumkin)" />
+              <label class="form-label" data-i18n="adminsPassLbl">Пароль *</label>
+              <input type="text" id="admFormPassword" class="form-input" data-i18n-placeholder="adminsPassPh" placeholder="Минимум 6 символов (при правке можно оставить пустым)" />
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <button type="button" class="btn-mini gold" onclick="generateAdminCredentials()">🎲 Login/Parol generatsiya</button>
-            <button type="button" class="btn-mini" onclick="copyAdminCredentials()">📋 Nusxalash</button>
+            <button type="button" class="btn-mini gold" onclick="generateAdminCredentials()" data-i18n="adminsGenBtn">🎲 Сгенерировать логин/пароль</button>
+            <button type="button" class="btn-mini" onclick="copyAdminCredentials()" data-i18n="adminsCopyBtn">📋 Копировать</button>
             <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;margin-left:auto;cursor:pointer;">
               <input type="checkbox" id="admFormIsActive" checked style="width:16px;height:16px;accent-color:var(--accent-gold);" />
-              <span>Faol (kirishga ruxsat)</span>
+              <span data-i18n="adminsActiveChk">Активен (доступ разрешён)</span>
             </label>
           </div>
           <div style="display:flex;gap:8px;">
-            <button type="button" class="btn-primary" onclick="saveManagedAdmin()">💾 Saqlash</button>
-            <button type="button" class="btn-outline" onclick="resetAdminManageForm()">Tozalash</button>
+            <button type="button" class="btn-primary" onclick="saveManagedAdmin()" data-i18n="adminsSaveBtn">💾 Сохранить</button>
+            <button type="button" class="btn-outline" onclick="resetAdminManageForm()" data-i18n="clear">Очистить</button>
           </div>
         </div>
 
         <div class="admin-card">
           <div class="admin-card-head">
-            <h3>📋 Barcha adminlar ro‘yxati</h3>
+            <h3 data-i18n="adminsListTitle">📋 Список всех админов</h3>
             <button class="btn-mini" onclick="loadManagedAdmins()">↻</button>
           </div>
           <div id="managedAdminsList" class="admin-list"></div>
         </div>
       </div>
 
-      <!-- TAB 7: SETTINGS (ROLE-ISOLATED) -->
+      <!-- TAB: SETTINGS -->
       <div id="adm-tab-settings" class="admin-tab-pane">
         <div class="admin-card">
           <div class="admin-card-head">
-            <h3>👤 Mening profilim</h3>
+            <h3 data-i18n="myProfileTitle">👤 Мой профиль</h3>
             <span id="myProfileRoleBadge" class="admin-badge">ADMIN</span>
           </div>
           <div id="myProfileDetails" style="font-size:13.5px;color:var(--text-secondary);display:flex;flex-direction:column;gap:6px;"></div>
-          <p class="form-hint">Xavfsizlik qoidasi: har bir admin faqat o‘z profilini ko‘radi. Boshqa adminlarning login va parollari yashirilgan.</p>
+          <p class="form-hint" data-i18n="myProfileSecurityHint">Правило безопасности: каждый админ видит только свой профиль. Логины и пароли других скрыты.</p>
         </div>
 
         <div id="ownerSettingsWrap" style="display:none;flex-direction:column;gap:16px;">
@@ -1214,27 +1196,27 @@
               </div>
             </div>
             <div class="form-group">
-              <label class="form-label">💬 WhatsApp (raqam +998... yoki link/kanal)</label>
-              <input type="text" id="setWhatsapp" class="form-input" placeholder="+998 97 395 55 15 yoki https://wa.me/..." />
+              <label class="form-label" data-i18n="setWhatsappLbl">💬 WhatsApp (номер +998... или ссылка)</label>
+              <input type="text" id="setWhatsapp" class="form-input" data-i18n-placeholder="setWhatsappPh" placeholder="+998 97 395 55 15 или https://wa.me/..." />
             </div>
             <button class="btn-primary" onclick="saveSiteSettings()" data-i18n="admSaveSettings">Сохранить настройки</button>
           </div>
 
           <div class="admin-card">
-            <div class="admin-card-head"><h3>🔐 Telegram Bot (Maxfiy ombor — private_secrets)</h3></div>
-            <p class="form-hint">Bot Token va Chat ID faqat Bosh Admin tomonidan yashirin bazaga saqlanadi va brauzerga hech qachon ochiq chiqarilmaydi.</p>
+            <div class="admin-card-head"><h3 data-i18n="botSecretTitle">🔐 Telegram Bot (Секретное хранилище)</h3></div>
+            <p class="form-hint" data-i18n="botSecretHint">Токен бота и Chat ID сохраняются Главным админом в защищённой таблице и никогда не передаются в браузер.</p>
             <div class="two-col stack-sm">
               <div class="form-group">
-                <label class="form-label">Telegram Bot Token (yangilash uchun)</label>
+                <label class="form-label" data-i18n="botTokenLbl">Telegram Bot Token (для обновления)</label>
                 <input type="password" id="setBotToken" class="form-input" placeholder="123456:ABC-DEF..." autocomplete="off" />
               </div>
               <div class="form-group">
-                <label class="form-label">Telegram Chat ID</label>
+                <label class="form-label" data-i18n="botChatIdLbl">Telegram Chat ID</label>
                 <input type="text" id="setChatId" class="form-input" placeholder="123456789" autocomplete="off" />
               </div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn-primary" onclick="saveBotSecrets()">💾 Maxfiy saqlash</button>
+              <button class="btn-primary" onclick="saveBotSecrets()" data-i18n="botSecretSaveBtn">💾 Сохранить секретно</button>
               <button class="btn-outline" onclick="testTelegramBot()" data-i18n="admTestBot">🔔 Отправить тест в Telegram</button>
             </div>
           </div>
@@ -1253,42 +1235,39 @@
     <div class="modal-body">
       <input type="hidden" id="pfId" />
 
-      <!-- Product Type Selector (Shoes vs Accessory No-Size vs Accessory Sized) -->
       <div class="form-group">
-        <label class="form-label" id="pfProdTypeLabel">📦 Тип товара / Mahsulot turi</label>
+        <label class="form-label" id="pfProdTypeLabel" data-i18n="pfProdTypeLbl">📦 Тип товара</label>
         <input type="hidden" id="pfProductType" value="shoes" />
         <div id="pfProductTypeSwitch" class="prod-type-switch">
           <button type="button" class="prod-type-btn active" data-type="shoes" onclick="setPfProductType('shoes')">
             <span class="pt-ic">👟</span>
-            <span class="pt-txt" id="pfTypeShoesLbl">Обувь</span>
+            <span class="pt-txt" id="pfTypeShoesLbl" data-i18n="pfTypeShoes">Обувь</span>
           </button>
           <button type="button" class="prod-type-btn" data-type="accessory" onclick="setPfProductType('accessory')">
             <span class="pt-ic">👜</span>
-            <span class="pt-txt" id="pfTypeAccLbl">Аксессуар (без размера)</span>
+            <span class="pt-txt" id="pfTypeAccLbl" data-i18n="pfTypeAcc">Аксессуар (без размера)</span>
           </button>
           <button type="button" class="prod-type-btn" data-type="accessory_sized" onclick="setPfProductType('accessory_sized')">
-            <span class="pt-ic">🧷</span>
-            <span class="pt-txt" id="pfTypeAccSizedLbl">Аксессуар (с размером)</span>
+            <span class="pt-ic">🪢</span>
+            <span class="pt-txt" id="pfTypeAccSizedLbl" data-i18n="pfTypeAccSized">Аксессуар (с размером)</span>
           </button>
         </div>
       </div>
 
-      <!-- Media Uploader -->
       <div class="form-group">
         <label class="form-label" data-i18n="admMediaLabel">Фото (до 10 шт., авто-WebP) и Видео</label>
         <div class="upload-dropzone" onclick="document.getElementById('pfMediaInput').click()">
           <div style="font-size:22px;margin-bottom:4px;">📷 🎬</div>
           <div id="uploadStatusText" style="font-size:13px;font-weight:600;" data-i18n="admUploadClick">Нажмите, чтобы выбрать фото или видео с телефона</div>
-          <div class="form-hint" data-i18n="admUploadHint">Фото сжимаются в WebP (~500 KB). Maksimum 2 MB video yuklang (видео рекомендуется до 5 МБ).</div>
+          <div class="form-hint" data-i18n="admUploadHint">Фото сжимаются в WebP (~500 KB). Рекомендуемый размер видео до 5 МБ.</div>
           <input type="file" id="pfMediaInput" multiple accept="image/*,video/*" style="display:none;" onchange="handleMediaFilesSelected(this.files)" />
         </div>
         <div id="pfMediaPreview" class="media-preview-grid"></div>
       </div>
 
-      <!-- Auto Translate Button -->
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 12px;border-radius:12px;background:var(--accent-gold-soft);">
         <span style="font-size:12px;font-weight:600;">RU ↔ UZ ↔ EN</span>
-        <button type="button" class="btn-mini gold" onclick="autoTranslateProduct()">🌐 Avto-tarjima (Barcha tillarga)</button>
+        <button type="button" class="btn-mini gold" onclick="autoTranslateProduct()" data-i18n="pfAutoTransAll">🌐 Авто-перевод (на все языки)</button>
       </div>
 
       <div class="three-col stack-sm">
@@ -1316,10 +1295,9 @@
         <input type="text" id="pfArticle" class="form-input" placeholder="CB-105" />
       </div>
 
-      <!-- Pricing, Cost Price (Tannarx) & Marketing Discount -->
       <div class="three-col stack-sm">
         <div class="form-group">
-          <label class="form-label">📥 Kirim / Tannarx (so‘m)</label>
+          <label class="form-label" data-i18n="pfCostPriceLbl">📥 Себестоимость / Закуп (сум)</label>
           <input type="number" id="pfCostPrice" class="form-input" placeholder="420000" />
         </div>
         <div class="form-group">
@@ -1343,20 +1321,18 @@
         </label>
       </div>
 
-      <!-- Creative Color -> Photo -> Sizes/Qty Builder -->
       <div class="form-group" id="pfColorBuilderSection">
-        <label class="form-label" id="pfColorBuilderLabel">🎨 Rang tanlang → Rasm oling → Razmer va sonini kiriting</label>
+        <label class="form-label" id="pfColorBuilderLabel" data-i18n="pfColorBuilderLbl">🎨 Выберите цвет → Загрузите фото → Укажите размеры и количество</label>
         <div class="color-swatches" id="pfColorPalette"></div>
         <div style="display:flex;align-items:center;gap:6px;margin-top:6px;">
           <input type="color" id="pfCustomColorHex" value="#4A5568" style="width:38px;height:36px;border:none;border-radius:8px;cursor:pointer;background:none;padding:0;" />
-          <input type="text" id="pfCustomColorName" class="form-input" style="padding:7px 10px;font-size:12.5px;" placeholder="Boshqa rang nomi (masalan: Tilla)..." />
-          <button type="button" class="btn-mini gold" onclick="addCustomPfColor()">+ Qo‘shish</button>
+          <input type="text" id="pfCustomColorName" class="form-input" style="padding:7px 10px;font-size:12.5px;" data-i18n-placeholder="pfCustomColorPh" placeholder="Название своего цвета..." />
+          <button type="button" class="btn-mini gold" onclick="addCustomPfColor()" data-i18n="pfAddBtn">+ Добавить</button>
         </div>
         <div id="pfColorsList" style="display:flex;flex-direction:column;gap:12px;margin-top:8px;"></div>
-        <button type="button" id="pfAddAnotherColorBtn" class="btn-outline" style="margin-top:4px;border-style:dashed;" onclick="scrollToColorPicker()">➕ Yana rang qo‘shish (rasm va razmerlari bilan)</button>
+        <button type="button" id="pfAddAnotherColorBtn" class="btn-outline" style="margin-top:4px;border-style:dashed;" onclick="scrollToColorPicker()" data-i18n="pfAddAnotherColorBtn">➕ Добавить ещё цвет (с фото и размерами)</button>
       </div>
 
-      <!-- Descriptions -->
       <div class="form-group">
         <label class="form-label">Описание (RU)</label>
         <textarea id="pfDescRu" class="form-textarea" placeholder="Натуральная кожа, удобная колодка..."></textarea>
@@ -1370,49 +1346,46 @@
         <textarea id="pfDescEn" class="form-textarea" placeholder="Genuine leather, comfortable fit..."></textarea>
       </div>
 
-      <!-- Section Toggles + Size Standard + Dimensions + 4 Accordion Sections -->
       <div id="pfExtraSectionsBox" class="pf-extra-box">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-          <strong style="font-size:13px;" id="pfExtraSectionsHeading">⚙️ Разделы карточки и характеристики</strong>
-          <button type="button" class="btn-mini gold" onclick="autoTranslateExtraSections()">🌐 Avto-tarjima (4 bo‘lim)</button>
+          <strong style="font-size:13px;" id="pfExtraSectionsHeading" data-i18n="pfExtraSectionsLbl">⚙️ Разделы карточки и характеристики</strong>
+          <button type="button" class="btn-mini gold" onclick="autoTranslateExtraSections()" data-i18n="pfAutoTransSections">🌐 Авто-перевод (разделы)</button>
         </div>
 
-        <!-- Per-Product Visibility Switches (ON/OFF) -->
         <div id="pfSectionToggles" class="pf-vis-toggles">
           <label class="pf-vis-chip">
             <input type="checkbox" id="pfShowSizeChart" checked onchange="syncPfSectionFieldsVisibility()" />
-            <span id="pfToggleSizeChartLbl">📏 Таблица размеров</span>
+            <span id="pfToggleSizeChartLbl" data-i18n="pfToggleSizeChart">📏 Таблица размеров</span>
           </label>
           <label class="pf-vis-chip">
             <input type="checkbox" id="pfShowMaterial" checked onchange="syncPfSectionFieldsVisibility()" />
-            <span id="pfToggleMaterialLbl">🧵 Материал</span>
+            <span id="pfToggleMaterialLbl" data-i18n="pfToggleMaterial">🧵 Материал</span>
           </label>
           <label class="pf-vis-chip">
             <input type="checkbox" id="pfShowSole" checked onchange="syncPfSectionFieldsVisibility()" />
-            <span id="pfToggleSoleLbl">👟 Подошва</span>
+            <span id="pfToggleSoleLbl" data-i18n="pfToggleSole">👟 Подошва</span>
           </label>
           <label class="pf-vis-chip">
             <input type="checkbox" id="pfShowDelivery" checked onchange="syncPfSectionFieldsVisibility()" />
-            <span id="pfToggleDeliveryLbl">🚚 Доставка и оплата</span>
+            <span id="pfToggleDeliveryLbl" data-i18n="pfToggleDelivery">🚚 Доставка и оплата</span>
           </label>
           <label class="pf-vis-chip">
             <input type="checkbox" id="pfShowStore" checked onchange="syncPfSectionFieldsVisibility()" />
-            <span id="pfToggleStoreLbl">🏪 Магазин / Примерка</span>
+            <span id="pfToggleStoreLbl" data-i18n="pfToggleStore">🏪 Магазин / Примерка</span>
           </label>
         </div>
 
         <div class="form-group" id="pfSizeStdGroup">
-          <label class="form-label">📏 Стандарт размеров / Razmer standarti</label>
+          <label class="form-label" data-i18n="pfSizeStdLbl">📏 Стандарт размеров</label>
           <select id="pfSizeStandard" class="form-select">
-            <option value="TR">TR / EU (Турецкий / Европейский: 36–49)</option>
-            <option value="RU">RU (Российский)</option>
-            <option value="US">US (Американский: 4–15)</option>
-            <option value="UK">UK (Британский: 3.5–14)</option>
-            <option value="NONE">Без сетки (Универсальный / Аксессуар)</option>
+            <option value="TR" data-i18n="pfStdTR">TR / EU (Турецкий / Европейский: 36–49)</option>
+            <option value="RU" data-i18n="pfStdRU">RU (Российский)</option>
+            <option value="US" data-i18n="pfStdUS">US (Американский: 4–15)</option>
+            <option value="UK" data-i18n="pfStdUK">UK (Британский: 3.5–14)</option>
+            <option value="NONE" data-i18n="pfStdNONE">Без сетки (Универсальный / Аксессуар)</option>
           </select>
         </div>
 
-        <!-- Accessory Dimensions (Optional, shown for accessories) -->
         <div id="pfDimFieldsGroup" class="three-col stack-sm" style="display:none;">
           <div class="form-group"><label class="form-label">📐 Габариты (RU)</label><input type="text" id="pfDimRu" class="form-input" placeholder="40 × 30 × 10 см, формат A4" /></div>
           <div class="form-group"><label class="form-label">📐 O‘lchamlari (UZ)</label><input type="text" id="pfDimUz" class="form-input" placeholder="40 × 30 × 10 sm, A4 format" /></div>
@@ -1435,36 +1408,34 @@
           <div class="form-group"><label class="form-label">Delivery (EN)</label><input type="text" id="pfDelivEn" class="form-input" placeholder="Across Uzbekistan..." /></div>
         </div>
         <div id="pfStoreFieldsGroup" class="three-col stack-sm">
-          <div class="form-group"><label class="form-label">Примерка / Осмотр (RU)</label><input type="text" id="pfStoreRu" class="form-input" placeholder="Джоми 66 / Гагарина 150" /></div>
-          <div class="form-group"><label class="form-label">Do‘konda ko‘rish (UZ)</label><input type="text" id="pfStoreUz" class="form-input" placeholder="Jomiy 66 / Gagarina 150" /></div>
-          <div class="form-group"><label class="form-label">In-Store Visit (EN)</label><input type="text" id="pfStoreEn" class="form-input" placeholder="Jomiy 66 / Gagarina 150" /></div>
+          <div class="form-group"><label class="form-label">Примерка / Осмотр (RU)</label><input type="text" id="pfStoreRu" class="form-input" placeholder="Гагарина 150 / Джоми 66" /></div>
+          <div class="form-group"><label class="form-label">Do‘konda ko‘rish (UZ)</label><input type="text" id="pfStoreUz" class="form-input" placeholder="Gagarina 150 / Jomiy 66" /></div>
+          <div class="form-group"><label class="form-label">In-Store Visit (EN)</label><input type="text" id="pfStoreEn" class="form-input" placeholder="Gagarina 150 / Jomiy 66" /></div>
         </div>
       </div>
 
-      <!-- Ready Specs (Dynamic for Shoes / Accessories) + Custom Spec (Auto SVG) -->
       <div class="form-group">
-        <label class="form-label" id="pfSpecsLabel">🏷 Xarakteristikalar (18 ta tayyor + o‘zingiz yozing)</label>
+        <label class="form-label" id="pfSpecsLabel" data-i18n="pfSpecsLbl">🏷 Характеристики (готовые + своя)</label>
         <div id="pfSpecsPicker" class="spec-picker-grid"></div>
         <div style="display:flex;align-items:center;gap:6px;margin-top:6px;">
-          <input type="text" id="pfCustomSpecInput" class="form-input" style="padding:8px 12px;font-size:12.5px;" placeholder="Yangi xususiyat (masalan: Suv o‘tkazmas charm)..." onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomPfSpec();}" />
-          <button type="button" class="btn-mini gold" onclick="addCustomPfSpec()">+ Qo‘shish</button>
+          <input type="text" id="pfCustomSpecInput" class="form-input" style="padding:8px 12px;font-size:12.5px;" data-i18n-placeholder="pfCustomSpecPh" placeholder="Новая характеристика..." onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomPfSpec();}" />
+          <button type="button" class="btn-mini gold" onclick="addCustomPfSpec()" data-i18n="pfAddBtn">+ Добавить</button>
         </div>
         <div id="pfCustomSpecsList" class="custom-specs-list"></div>
       </div>
 
-      <!-- Smart Low Stock Mode + Custom Threshold + Active -->
       <div class="three-col stack-sm">
         <div class="form-group">
-          <label class="form-label">🔥 «Kam qoldi» rejimi</label>
+          <label class="form-label" data-i18n="pfLowStockModeLbl">🔥 Режим «Осталось мало»</label>
           <select id="pfLowStockMode" class="form-select">
-            <option value="auto_countdown">⏳ Limitdan kamaysa orqaga sanash (7→6→5)</option>
-            <option value="auto_badge">🤖 Limitdan kamaysa «Kam qoldi» belgisi</option>
-            <option value="manual">📢 Marketing (Doim «Kam qoldi»)</option>
+            <option value="auto_countdown" data-i18n="pfLowCountdown">⏳ Обратный отсчёт ниже лимита (7→6→5)</option>
+            <option value="auto_badge" data-i18n="pfLowBadge">🤖 Значок «Осталось мало» ниже лимита</option>
+            <option value="manual" data-i18n="pfLowManual">📢 Маркетинг (Всегда «Осталось мало»)</option>
           </select>
         </div>
         <div class="form-group">
-          <label class="form-label">🎯 Eslatma limiti (nechta qolganda)</label>
-          <input type="number" id="pfLowStockThreshold" class="form-input" min="1" max="100" value="10" placeholder="10 yoki 7" />
+          <label class="form-label" data-i18n="pfLowThresholdLbl">🎯 Лимит остатка (при скольки шт.)</label>
+          <input type="number" id="pfLowStockThreshold" class="form-input" min="1" max="100" value="10" placeholder="10" />
         </div>
         <label class="toggle-row" style="margin-top:auto;">
           <span data-i18n="admActive">Показывать на сайте</span>
@@ -1484,92 +1455,92 @@
     </div>
   </div>
 
-  <!-- ================= QUICK WAREHOUSE ACTION MODAL (OFFLINE SALE / RESTOCK) ================= -->
+  <!-- ================= QUICK WAREHOUSE ACTION MODAL ================= -->
   <div id="quickWhModal" class="modal-sheet" style="z-index:225;">
     <div class="modal-header">
-      <h3 id="quickWhTitle">🏪 Oflayn sotuv</h3>
+      <h3 id="quickWhTitle" data-i18n="whOfflineSaleBtn">🏪 Офлайн продажа</h3>
       <button class="icon-btn" onclick="closeQuickWarehouseModal()" aria-label="Close">✕</button>
     </div>
     <div class="modal-body">
       <div id="qwhVisualPreviewCard" class="qwh-visual-preview"></div>
       <input type="hidden" id="qwhMode" value="offline_sale" />
       <div class="form-group">
-        <label class="form-label">👟 Mahsulotni tanlang *</label>
+        <label class="form-label" data-i18n="qwhProdLbl">👟 Выберите товар *</label>
         <select id="qwhProductSelect" class="form-select" onchange="onQwhProductChange()" style="display:none;"></select>
-        <input type="text" id="qwhProdSearchInp" class="form-input" style="padding:7px 10px;font-size:12.5px;margin-bottom:4px;" placeholder="🔍 Поиск модели или артикула..." oninput="if(typeof renderQwhProdVisualList==='function') renderQwhProdVisualList(this.value)" />
+        <input type="text" id="qwhProdSearchInp" class="form-input" style="padding:7px 10px;font-size:12.5px;margin-bottom:4px;" data-i18n-placeholder="qwhProdSearchPh" placeholder="🔍 Поиск модели или артикула..." oninput="if(typeof renderQwhProdVisualList==='function') renderQwhProdVisualList(this.value)" />
         <div id="qwhProdVisualPicker" class="qwh-prod-picker-list"></div>
       </div>
       <div class="two-col">
         <div class="form-group">
-          <label class="form-label">🎨 Rangni tanlang *</label>
+          <label class="form-label" data-i18n="qwhColorLbl">🎨 Выберите цвет *</label>
           <select id="qwhColorSelect" class="form-select" onchange="onQwhColorChange()" style="display:none;"></select>
           <div id="qwhColorVisualPills" class="qwh-color-pills"></div>
         </div>
         <div class="form-group" id="qwhSizeGroup">
-          <label class="form-label">📏 Razmerni tanlang *</label>
+          <label class="form-label" data-i18n="qwhSizeLbl">📏 Выберите размер *</label>
           <select id="qwhSizeSelect" class="form-select" onchange="if(typeof renderQwhColorPillsAndPreview==='function') renderQwhColorPillsAndPreview()"></select>
         </div>
       </div>
       <div class="two-col">
         <div class="form-group">
-          <label class="form-label" id="qwhQtyLabel">🔢 Miqdori (juft)</label>
+          <label class="form-label" id="qwhQtyLabel" data-i18n="qwhQtyLbl">🔢 Количество (пар)</label>
           <input type="number" id="qwhQtyInput" class="form-input" min="1" value="1" />
         </div>
         <div class="form-group" id="qwhPriceGroup">
-          <label class="form-label">💰 Real sotilgan narx (so‘m)</label>
+          <label class="form-label" data-i18n="qwhPriceLbl">💰 Реальная цена продажи (сум)</label>
           <input type="number" id="qwhPriceInput" class="form-input" placeholder="650000" />
         </div>
       </div>
       <div class="form-group">
-        <label class="form-label">📝 Izoh (ixtiyoriy)</label>
-        <input type="text" id="qwhNoteInput" class="form-input" placeholder="Masalan: Jomiy 66 do‘konidan naqdga sotildi" />
+        <label class="form-label" data-i18n="qwhNoteLbl">📝 Комментарий (необязательно)</label>
+        <input type="text" id="qwhNoteInput" class="form-input" data-i18n-placeholder="qwhNotePh" placeholder="Например: продано в филиале Gagarina 150" />
       </div>
     </div>
     <div class="modal-footer">
-      <button class="btn-outline" onclick="closeQuickWarehouseModal()" data-i18n="cancel">Bekor qilish</button>
-      <button id="qwhSubmitBtn" class="btn-primary" onclick="submitQuickWarehouseAction()">✅ Tasdiqlash</button>
+      <button class="btn-outline" onclick="closeQuickWarehouseModal()" data-i18n="cancel">Отмена</button>
+      <button id="qwhSubmitBtn" class="btn-primary" onclick="submitQuickWarehouseAction()" data-i18n="qwhConfirmBtn">✅ Подтвердить</button>
     </div>
   </div>
 
   <!-- ================= ADMIN PURCHASE OFFER MODAL (IN-APP CHAT) ================= -->
   <div id="admOfferPickerModal" class="modal-sheet" style="z-index:275;">
     <div class="modal-header">
-      <h3 id="admOfferModalTitle">🛍 Xarid taklifi yuborish</h3>
+      <h3 id="admOfferModalTitle" data-i18n="admOfferTitle">🛍 Отправить предложение к покупке</h3>
       <button class="icon-btn" onclick="closeAdminOfferModal()" aria-label="Close">✕</button>
     </div>
     <div class="modal-body">
       <div class="form-group">
-        <label class="form-label">👟 Mahsulot / Модель *</label>
+        <label class="form-label" data-i18n="admOfferProdLbl">👟 Модель *</label>
         <select id="admOfferProdSel" class="form-select" onchange="onAdmOfferProdChange()"></select>
       </div>
       <div class="two-col">
         <div class="form-group">
-          <label class="form-label">🎨 Rang / Цвет</label>
+          <label class="form-label" data-i18n="admOfferColorLbl">🎨 Цвет</label>
           <select id="admOfferColSel" class="form-select" onchange="onAdmOfferColChange()"></select>
         </div>
         <div class="form-group" id="admOfferSizeGroup">
-          <label class="form-label">📏 Razmer / Размер *</label>
+          <label class="form-label" data-i18n="admOfferSizeLbl">📏 Размер *</label>
           <select id="admOfferSizeSel" class="form-select"></select>
         </div>
       </div>
       <div class="two-col">
         <div class="form-group">
-          <label class="form-label">🔢 Soni / Кол-во</label>
+          <label class="form-label" data-i18n="admOfferQtyLbl">🔢 Кол-во</label>
           <input type="number" id="admOfferQtyInp" class="form-input" min="1" value="1" />
         </div>
         <div class="form-group">
-          <label class="form-label" id="admOfferPriceLabel">💰 Narxi (1 dona/juft) / Цена</label>
+          <label class="form-label" id="admOfferPriceLabel" data-i18n="admOfferPriceLbl">💰 Цена (за 1 ед.)</label>
           <input type="number" id="admOfferPriceInp" class="form-input" />
         </div>
       </div>
       <div class="form-group">
-        <label class="form-label">💬 Taklif matni / Текст предложения</label>
+        <label class="form-label" data-i18n="admOfferTextLbl">💬 Текст предложения</label>
         <textarea id="admOfferTextInp" class="form-textarea" style="min-height:60px;"></textarea>
       </div>
     </div>
     <div class="modal-footer">
-      <button type="button" class="btn-outline" onclick="closeAdminOfferModal()">Bekor qilish</button>
-      <button type="button" class="btn-primary" onclick="confirmSendAdminOffer()">🛍 Mijozga yuborish</button>
+      <button type="button" class="btn-outline" onclick="closeAdminOfferModal()" data-i18n="cancel">Отмена</button>
+      <button type="button" class="btn-primary" onclick="confirmSendAdminOffer()" data-i18n="admOfferSendBtn">🛍 Отправить клиенту</button>
     </div>
   </div>
 
@@ -1584,7 +1555,7 @@
   <div id="toast" class="toast"></div>
 
   <!-- ================= SCRIPTS ================= -->
-  <script src="3_mijoz_client.js?v=3" defer></script>
-  <script src="4_admin_panel.js?v=3" defer></script>
+  <script src="3_mijoz_client.js?v=4" defer></script>
+  <script src="4_admin_panel.js?v=4" defer></script>
 </body>
 </html>
